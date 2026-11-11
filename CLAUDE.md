@@ -128,3 +128,36 @@ The MuseGAN subsystem is a **scaffold**: fully wired (generator, critic, WGAN-GP
 | `AUD-partiture-to-midi` | Phase 2 entry point for sheet music OMR; actual model code lives here in `encoders/vision_encoder.py` |
 | `AUD-audio-transformer` | Future: audio → MIDI transcription (placeholder) |
 | `AUD-stereo-boost` | Separate product (music personalization); not merged here |
+
+## Future direction: cross-track (multi-channel) attention
+
+Not built. An earlier design chat proposed a "multi-sequence parallel attention" model for parallel
+sources (multi-track MIDI, multi-channel audio). How it maps onto what exists here:
+
+- **Gap it fills.** `MusicTransformer` models one interleaved event stream (`VOCAB_SIZE = 388`, solo
+  piano MAESTRO) and has no notion of tracks. MuseGAN is multi-track but convolutional (3D-conv critic,
+  per-track latents), with no attention between tracks. Cross-track attention would be the
+  autoregressive, attention-based counterpart of MuseGAN's multi-track output.
+- **Input alignment comes free from the pianoroll bridge.** `notes_to_pianoroll` / `csv_to_pianoroll_dataset`
+  already put every track on a shared 16-step 4/4 grid, `(n_tracks, n_bars, n_steps_per_bar, n_pitches)`,
+  so tracks are synchronised by construction (the chat's "synchronise and align parallel sequences" step).
+- **Model sketch.** Input `[batch, tracks, time]` (one token or frame per track per grid step) plus a
+  learned track embedding. Each block factorises attention: (1) causal self-attention along time within
+  a track (reuse `rpr.py` relative positions), (2) cross-track attention among tracks at the same step,
+  causal in time (a track at step `t` sees other tracks at steps `<= t`). This is axial attention over
+  (track, time); cost stays linear in the number of tracks.
+- **Decoding.** Either all tracks per step in parallel (one head per track) or round-robin within a step
+  so later tracks condition on earlier ones; KV caching per track.
+- **Evaluation.** Intra-track (note density, pitch range, used pitch classes) and inter-track
+  (synchronisation/onset overlap, harmonic consistency across tracks), sharing the music-metrics battery
+  already planned for MuseGAN.
+- **Data caveat.** The current tracks are pitch-register splits of solo piano, correlated by
+  construction; a real multi-instrument dataset is needed before cross-track results mean anything.
+
+Build order if picked up: multi-track token dataset from the pianoroll bridge → factorised attention
+block with CPU shape tests (as `tests/test_musegan.py` does) → training script → generation → metrics.
+
+### Parked ideas (earlier chats)
+
+- Audio-waveform tokenizers, joint cross-channel tokenisation, resampling between formats, user
+  studies and interactive demos. Out of scope for a MIDI repo; audio belongs in `AUD-audio-transformer`.
