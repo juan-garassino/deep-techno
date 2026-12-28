@@ -87,17 +87,21 @@ def _control_preprocess(ctrl_changes):
 
 
 def _note_preprocess(sustains, notes):
+    notes = sorted(notes, key=lambda x: x.start)
     note_stream = []
     for sustain in sustains:
+        rest = []
         for note_idx, note in enumerate(notes):
             if note.start < sustain.start:
                 note_stream.append(note)
             elif note.start > sustain.end:
-                notes = notes[note_idx:]
-                sustain.transposition_notes()
+                rest = notes[note_idx:]
                 break
             else:
                 sustain.add_managed_note(note)
+        sustain.transposition_notes()
+        notes = rest
+    note_stream += notes  # notes after the last pedal release, or all of them when there is no pedal
     for sustain in sustains:
         note_stream += sustain.managed_notes
     note_stream.sort(key=lambda x: x.start)

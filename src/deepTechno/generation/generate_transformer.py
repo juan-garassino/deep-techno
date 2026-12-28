@@ -24,7 +24,7 @@ def load_model(weights_path: str, n_layers=6, num_heads=8, d_model=512,
 
 def generate_from_primer(model: MusicTransformer, primer_tokens: list,
                           target_seq_length: int = 1024, beam: int = 0,
-                          out_file: str = None):
+                          out_file: str = None, temperature: float = 1.0, top_p: float = 1.0):
     """
     Generate from a list of primer event tokens.
 
@@ -33,6 +33,7 @@ def generate_from_primer(model: MusicTransformer, primer_tokens: list,
         primer_tokens:     list of int event tokens used as primer
         target_seq_length: max tokens to generate
         beam:              0 = random sampling, >0 = beam width
+        temperature, top_p: sampling temperature and nucleus threshold (random sampling only)
         out_file:          if given, write output MIDI to this path
 
     Returns:
@@ -40,7 +41,8 @@ def generate_from_primer(model: MusicTransformer, primer_tokens: list,
     """
     primer = torch.tensor(primer_tokens, dtype=TORCH_LABEL_TYPE, device=get_device())
     with torch.no_grad():
-        gen = model.generate(primer=primer, target_seq_length=target_seq_length, beam=beam)
+        gen = model.generate(primer=primer, target_seq_length=target_seq_length, beam=beam,
+                             temperature=temperature, top_p=top_p)
     tokens = gen[0].cpu().numpy()
 
     if out_file:

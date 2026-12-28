@@ -24,3 +24,10 @@ venv/
 # Packaging metadata (editable installs)
 *.egg-info/
 results/training_checkpoints/checkpoint
+
+# Multi-track run checkpoints (sample .mid and metrics .json are kept)
+results/multitrack/*.pt
+
+# Audio mode: sample WAVs and checkpoints (metrics .json files are kept)
+outputs/
+results/audio/*.pt

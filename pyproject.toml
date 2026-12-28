@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "deepTechno"
 version = "0.2.0"
-description = "Multi-modal MIDI generation: LSTM, Music Transformer, text-conditioned and vision-conditioned"
+description = "Multi-track techno generation: MIDI tokens (MuseGAN, cross-track Transformer, RL fine-tune) and audio (flow matching on codec latents), plus legacy solo-piano models"
 authors = [{name = "Juan Garassino", email = "juan.garassino@gmail.com"}]
 requires-python = ">=3.10"
 dependencies = [
@@ -18,6 +18,8 @@ dependencies = [
 [project.optional-dependencies]
 vision  = ["timm>=0.9.0"]
 musegan = ["torch>=2.2.0"]  # MuseGAN subsystem (multi-track WGAN-GP)
+audio   = ["torch>=2.2.0", "soundfile>=0.12", "scipy>=1.11"]  # waveform mode (deepTechno.audio)
+audio-pretrained = ["transformers>=4.40"]  # optional: PretrainedCodec (EnCodec weights from the HF hub)
 dev     = ["pytest>=8.0", "ipython>=8.0"]
 
 [tool.setuptools.packages.find]

@@ -1,0 +1,44 @@
+{
+  "tag": "real_encodec_tempo",
+  "cond": "tempo",
+  "codec": "encodec",
+  "n_train": 107,
+  "n_held_out": 13,
+  "sample_rate": 24000,
+  "parameters": 510368,
+  "flow_loss_first": 1.9557924270629883,
+  "flow_loss_last": 1.3566168904304505,
+  "spectral": {
+    "generated_vs_held_out": {
+      "ltas_db": 8.728927107620173,
+      "frechet": 5929.947035724155
+    },
+    "noise_vs_held_out": {
+      "ltas_db": 16.38179386477293,
+      "frechet": 20013.614561762188
+    },
+    "train_vs_held_out": {
+      "ltas_db": 5.290274373045104,
+      "frechet": 2073.2691863982104
+    },
+    "codec_reconstruction_vs_held_out": {
+      "ltas_db": 0.5733576712209577,
+      "frechet": 28.937796824465554
+    }
+  },
+  "beat_grid": {
+    "generated": {
+      "on_beat_energy": 0.24577952925503938,
+      "beat_hit_ratio": 0.25795454545454544
+    },
+    "held_out": {
+      "on_beat_energy": 0.4560648711799419,
+      "beat_hit_ratio": 0.44125874125874126
+    },
+    "noise": {
+      "on_beat_energy": 0.23911795707210523,
+      "beat_hit_ratio": 0.21468531468531465
+    }
+  },
+  "seconds": 1298.5
+}

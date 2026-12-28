@@ -1,0 +1,66 @@
+{
+  "data": {
+    "empty_bar_ratio_drums": 0.0,
+    "empty_bar_ratio_bass": 0.0,
+    "empty_bar_ratio_lead": 0.0,
+    "empty_bar_ratio_pad": 0.0,
+    "used_pitch_classes_bass": 1.8291015625,
+    "used_pitch_classes_lead": 3.4052734375,
+    "used_pitch_classes_pad": 3.0,
+    "qualified_note_ratio_drums": 1.0,
+    "qualified_note_ratio_bass": 1.0,
+    "qualified_note_ratio_lead": 1.0,
+    "qualified_note_ratio_pad": 1.0,
+    "drum_on_grid_ratio": 0.6922655964976286,
+    "kick_on_beat_ratio": 0.493408203125,
+    "harmonic_consistency": 1.0
+  },
+  "musegan": {
+    "empty_bar_ratio_drums": 0.0,
+    "empty_bar_ratio_bass": 0.0,
+    "empty_bar_ratio_lead": 0.0,
+    "empty_bar_ratio_pad": 0.0,
+    "used_pitch_classes_bass": 6.255859375,
+    "used_pitch_classes_lead": 4.57421875,
+    "used_pitch_classes_pad": 1.853515625,
+    "qualified_note_ratio_drums": 0.8187321937321937,
+    "qualified_note_ratio_bass": 0.8867371847030106,
+    "qualified_note_ratio_lead": 0.9053164556962026,
+    "qualified_note_ratio_pad": 0.8565737051792829,
+    "drum_on_grid_ratio": 0.6527777777777778,
+    "kick_on_beat_ratio": 0.5,
+    "harmonic_consistency": 0.7066632186880442
+  },
+  "history": {
+    "gloss": [
+      8.229449924081564,
+      -30.35537825524807,
+      -18.71278847474605
+    ],
+    "closs": [
+      -38.47128016253313,
+      -5.391106413056454,
+      -2.3300056954224906
+    ],
+    "cfloss": [
+      -3.828134162108955,
+      29.258896516015128,
+      19.154595062602315
+    ],
+    "crloss": [
+      -54.3230990691421,
+      -35.9288533407574,
+      -21.83229712272684
+    ],
+    "cploss": [
+      19.67995249743884,
+      1.2788503906631372,
+      0.347696361131966
+    ],
+    "gap": [
+      58.151233231251055,
+      6.669956824742272,
+      2.677702060124524
+    ]
+  }
+}

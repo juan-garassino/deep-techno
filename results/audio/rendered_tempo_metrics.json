@@ -1,0 +1,44 @@
+{
+  "tag": "rendered_tempo",
+  "cond": "tempo",
+  "codec": "tiny",
+  "n_train": 173,
+  "n_held_out": 19,
+  "sample_rate": 16000,
+  "parameters": 488752,
+  "flow_loss_first": 1.9904645442962647,
+  "flow_loss_last": 1.2445352852344513,
+  "spectral": {
+    "generated_vs_held_out": {
+      "ltas_db": 1.3126145411602594,
+      "frechet": 1070.9875925763372
+    },
+    "noise_vs_held_out": {
+      "ltas_db": 12.985908175369701,
+      "frechet": 11004.191949453563
+    },
+    "train_vs_held_out": {
+      "ltas_db": 0.23177898389181303,
+      "frechet": 6.844732727413199
+    },
+    "codec_reconstruction_vs_held_out": {
+      "ltas_db": 0.8731236306845154,
+      "frechet": 675.3323056262818
+    }
+  },
+  "beat_grid": {
+    "generated": {
+      "on_beat_energy": 0.568456448807251,
+      "beat_hit_ratio": 0.8189484126984127
+    },
+    "held_out": {
+      "on_beat_energy": 0.8200081657686987,
+      "beat_hit_ratio": 0.9875730994152047
+    },
+    "noise": {
+      "on_beat_energy": 0.24283292710523496,
+      "beat_hit_ratio": 0.2136591478696742
+    }
+  },
+  "seconds": 422.4
+}
