@@ -5,6 +5,7 @@ import random
 
 from deepTechno.model.constants import VOCAB_SIZE, TOKEN_END, TOKEN_PAD, TORCH_LABEL_TYPE
 from deepTechno.utils.device import get_device
+from deepTechno.utils.sampling import sample_logits
 from deepTechno.model.positional_encoding import PositionalEncoding
 from deepTechno.model.rpr import TransformerEncoderRPR, TransformerEncoderLayerRPR
 
@@ -77,7 +78,8 @@ class MusicTransformer(nn.Module):
         del mask
         return y
 
-    def generate(self, primer=None, target_seq_length=1024, beam=0, beam_chance=1.0):
+    def generate(self, primer=None, target_seq_length=1024, beam=0, beam_chance=1.0,
+                 temperature=1.0, top_p=1.0):
         assert not self.training, "Cannot generate while in training mode"
 
         gen_seq = torch.full((1, target_seq_length), TOKEN_PAD, dtype=TORCH_LABEL_TYPE, device=get_device())
@@ -90,8 +92,7 @@ class MusicTransformer(nn.Module):
             token_probs = y[:, cur_i - 1, :]
 
             if beam == 0:
-                distrib = torch.distributions.categorical.Categorical(probs=token_probs)
-                next_token = distrib.sample()
+                next_token = sample_logits(torch.log(token_probs), temperature, top_p)
                 gen_seq[:, cur_i] = next_token
                 if next_token == TOKEN_END:
                     break
@@ -116,5 +117,5 @@ class DummyDecoder(nn.Module):
     """Pass-through decoder that returns encoder memory — makes nn.Transformer decoder-only."""
 
     def forward(self, tgt, memory, tgt_mask, memory_mask,
-                tgt_key_padding_mask, memory_key_padding_mask):
+                tgt_key_padding_mask, memory_key_padding_mask, **kwargs):  # torch >= 2.0 adds *_is_causal
         return memory

@@ -1,0 +1,39 @@
+{
+  "train_loss_first": 2.811827677488327,
+  "train_loss_last": 0.7426244884729385,
+  "val_loss": 0.74788898229599,
+  "data": {
+    "empty_bar_ratio_drums": 0.0,
+    "empty_bar_ratio_bass": 0.0,
+    "empty_bar_ratio_lead": 0.0,
+    "empty_bar_ratio_pad": 0.0,
+    "used_pitch_classes_bass": 1.836669921875,
+    "used_pitch_classes_lead": 3.4453125,
+    "used_pitch_classes_pad": 3.0,
+    "qualified_note_ratio_drums": 1.0,
+    "qualified_note_ratio_bass": 1.0,
+    "qualified_note_ratio_lead": 1.0,
+    "qualified_note_ratio_pad": 1.0,
+    "drum_on_grid_ratio": 0.6953917794944955,
+    "kick_on_beat_ratio": 0.4786376953125,
+    "harmonic_consistency": 1.0
+  },
+  "data_groove_reward": 0.6673761230740725,
+  "cross_track": {
+    "empty_bar_ratio_drums": 0.005859375,
+    "empty_bar_ratio_bass": 0.0,
+    "empty_bar_ratio_lead": 0.00390625,
+    "empty_bar_ratio_pad": 0.0,
+    "used_pitch_classes_bass": 1.4453125,
+    "used_pitch_classes_lead": 3.347058823529412,
+    "used_pitch_classes_pad": 3.0,
+    "qualified_note_ratio_drums": 1.0,
+    "qualified_note_ratio_bass": 1.0,
+    "qualified_note_ratio_lead": 0.9951946179721288,
+    "qualified_note_ratio_pad": 0.9967447916666666,
+    "drum_on_grid_ratio": 0.7396226415094339,
+    "kick_on_beat_ratio": 0.5322265625,
+    "harmonic_consistency": 0.9261807117343563
+  },
+  "cross_track_groove_reward": 0.6610768623393297
+}

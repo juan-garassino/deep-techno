@@ -200,13 +200,16 @@ class MuseGenerator(nn.Module):
         (batch, n_tracks, n_bars, n_steps_per_bar, n_pitches)
         """
         chord_outs = self.chords_network(chords)
+        melody_outs = [
+            self.melody_networks[f"melodygen_{track}"](melody[:, track, :]) for track in range(self.n_tracks)
+        ]
         bar_outs = []
         for bar in range(self.n_bars):
             track_outs = []
             chord_out = chord_outs[:, :, bar]
             style_out = style
             for track in range(self.n_tracks):
-                melody_out = self.melody_networks[f"melodygen_{track}"](melody[:, track, :])[:, :, bar]
+                melody_out = melody_outs[track][:, :, bar]
                 groove_out = groove[:, track, :]
                 z = torch.cat([chord_out, style_out, melody_out, groove_out], dim=1)
                 track_outs.append(self.bar_generators[f"bargen_{track}"](z))

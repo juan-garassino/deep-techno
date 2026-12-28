@@ -97,6 +97,15 @@ class MuseGanTrainer:
     def _maybe_binarize(self, fake: Tensor) -> Tensor:
         return self.binary_neuron(fake) if self.binary_neuron is not None else fake
 
+    @torch.no_grad()
+    def sample(self, n: int) -> Tensor:
+        """Generate ``n`` binary pianorolls (threshold 0.5 on the sigmoid of the generator output)."""
+        was_training = self.generator.training
+        self.generator.eval()
+        rolls = (torch.sigmoid(self.generator(*self.sample_latent(n))) > 0.5).float()
+        self.generator.train(was_training)
+        return rolls
+
     def _critic_step(self, real: Tensor) -> dict[str, float]:
         """One critic update on a real batch. Returns loss components."""
         batch_size = real.size(0)
@@ -115,7 +124,7 @@ class MuseGanTrainer:
         real_loss = self.c_criterion(real_pred, torch.ones_like(real_pred))
         penalty = self.c_penalty(realfake, realfake_pred)
         closs = fake_loss + real_loss + self.gp_weight * penalty
-        closs.backward(retain_graph=True)
+        closs.backward()
         self.c_optimizer.step()
         return {
             "closs": closs.item(),
@@ -144,9 +153,10 @@ class MuseGanTrainer:
     ) -> dict[str, list[float]]:
         """Run the WGAN-GP loop: ``repeat`` critic steps per generator step.
 
-        NEEDS-GPU-VALIDATION: intended for GPU; not exercised in tests.
+        Returns per-epoch means; ``gap`` is the critic's mean score on real minus on fake.
+        NEEDS-GPU-VALIDATION: only short CPU runs so far (``tests/test_musegan_training.py``).
         """
-        history: dict[str, list[float]] = {k: [] for k in ("gloss", "closs", "cfloss", "crloss", "cploss")}
+        history: dict[str, list[float]] = {k: [] for k in ("gloss", "closs", "cfloss", "crloss", "cploss", "gap")}
         for epoch in range(epochs):
             epoch_loss = {k: 0.0 for k in history}
             n_batches = 0
@@ -164,6 +174,8 @@ class MuseGanTrainer:
             if n_batches:
                 for k in epoch_loss:
                     epoch_loss[k] /= n_batches
+            # Wasserstein estimate: mean critic score on real minus on fake
+            epoch_loss["gap"] = -(epoch_loss["crloss"] + epoch_loss["cfloss"])
             for k in history:
                 history[k].append(epoch_loss[k])
             if epoch % display_step == 0:

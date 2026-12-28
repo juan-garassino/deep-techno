@@ -40,8 +40,8 @@ class MuseCritic(nn.Module):
         self.n_bars = n_bars
         self.n_steps_per_bar = n_steps_per_bar
         self.n_pitches = n_pitches
-        # flattened feature count depends on the bar count after the temporal convs
-        in_features = 4 * hid_channels if n_bars == 2 else 12 * hid_channels
+        # the convs below reduce bars, steps (16) and pitches (84) to 1 each for any n_bars >= 2
+        in_features = 4 * hid_channels
         self.net = nn.Sequential(
             # input: (batch, n_tracks, n_bars, n_steps_per_bar, n_pitches)
             nn.Conv3d(self.n_tracks, hid_channels, (2, 1, 1), (1, 1, 1), padding=0),
